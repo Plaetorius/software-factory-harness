@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+node scripts/ui.mjs staged
+pnpm check

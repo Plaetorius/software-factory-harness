@@ -1,0 +1,13 @@
+{
+  "kind": "bug",
+  "feature": "calculator",
+  "owner": "Demo maintainer",
+  "goal": "Fix the stale subtotal after clearing the cart.",
+  "acceptance": [
+    "Zero items cost zero.",
+    "Two items cost twice the unit price."
+  ],
+  "reproduce": "regression",
+  "signal": "subtotal after clear",
+  "rollback": "Discard the proposed patch or revert its reviewed commit."
+}

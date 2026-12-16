@@ -1,0 +1,48 @@
+{
+  "name": "software-factory",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "description": "A local tool builder and verification harness for people and coding agents.",
+  "license": "MIT",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24.12"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "pnpm build && node server/start.mjs",
+    "start": "node server/start.mjs",
+    "factory": "node scripts/factory.mjs",
+    "test": "node --test 'tests/**/*.test.mjs' && node tests/run.mjs",
+    "typecheck": "tsc --noEmit",
+    "check": "pnpm typecheck && node scripts/boundaries.mjs && pnpm ui enforce",
+    "verify": "pnpm check && pnpm test && pnpm build",
+    "journey": "node tests/journey.mjs",
+    "explore": "node tests/explore.mjs",
+    "evidence": "node scripts/evidence.mjs",
+    "demo": "node example/run.mjs",
+    "demo:bug": "node example/run.mjs --bug",
+    "ui": "node scripts/ui.mjs",
+    "fuzz": "node tests/fuzz.mjs",
+    "challenge": "node tests/challenge.mjs"
+  },
+  "dependencies": {
+    "csv-parse": "6.1.0",
+    "lucide-react": "1.31.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@antithesishq/bombadil": "0.8.1",
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "axe-core": "4.11.1",
+    "esbuild": "0.27.7",
+    "playwright-core": "1.60.0",
+    "prettier": "3.8.3",
+    "typescript": "5.9.3"
+  }
+}

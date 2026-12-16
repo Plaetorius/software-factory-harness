@@ -1,0 +1,11 @@
+node_modules/
+traces/
+.pnpm-store/
+*.log
+.env
+.env.*
+.DS_Store
+.factory/
+dist/
+evidence/
+*.sqlite*

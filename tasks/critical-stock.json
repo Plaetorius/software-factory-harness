@@ -1,0 +1,22 @@
+{
+  "id": "critical-stock",
+  "request": {
+    "name": "Critical stock",
+    "brief": "Show two units or fewer.",
+    "owner": "Example team",
+    "source": "inventory",
+    "expected": ["I-01", "I-04"]
+  },
+  "plan": {
+    "match": "all",
+    "sort": "Units",
+    "descending": false,
+    "rules": [
+      {
+        "field": "Units",
+        "op": "at most",
+        "value": "2"
+      }
+    ]
+  }
+}

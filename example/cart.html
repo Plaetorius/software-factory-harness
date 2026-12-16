@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart · Test fixture</title>
+<link rel="icon" href="data:,">
+<style>
+body{font:17px/1.6 system-ui;background:#f2f4f7;color:#142340;margin:0}
+main{max-width:480px;margin:10vh auto;padding:36px;border-radius:18px;background:white}
+p,footer{display:flex;justify-content:space-between;align-items:center;gap:10px}
+footer{border-top:1px solid #ddd;padding-top:20px;font-size:24px}
+button{font:inherit;background:#244cbd;color:white;padding:9px 14px;border:0;border-radius:8px;cursor:pointer}
+small{color:#60708c}button:disabled{background:#8993aa}
+</style></head>
+<body><main data-cart>
+<small>LOCAL TEST FIXTURE</small>
+<h1>Shopping cart</h1>
+<p>Notebook <span>$12.00 each</span></p>
+<p><button id="minus">Remove one</button><strong id="count">1</strong><button id="plus">Add one</button></p>
+<p><button id="clear">Clear cart</button></p>
+<footer>Subtotal <strong id="total">$12.00</strong></footer>
+</main>
+<script>
+const broken = false;
+let qty = 1;
+function render(){
+  document.getElementById('count').textContent=String(qty);
+  document.getElementById('minus').disabled=qty===0;
+  document.getElementById('clear').disabled=qty===0;
+  document.getElementById('plus').disabled=qty===20;
+  if(broken && qty===0)return;
+  document.getElementById('total').textContent='$'+(12*qty).toFixed(2);
+}
+document.getElementById('minus').onclick=()=>{qty--;render()};
+document.getElementById('plus').onclick=()=>{qty++;render()};
+document.getElementById('clear').onclick=()=>{qty=0;render()};
+render();
+</script></body></html>

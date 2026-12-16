@@ -1,0 +1,13 @@
+{
+  "kind": "feature",
+  "feature": "builder",
+  "owner": "Tool owner",
+  "goal": "Add a Reset filters control to the tool editor. Preserve the owner's labels and request.",
+  "acceptance": [
+    "Changing a threshold then resetting restores the original rules, order and match mode.",
+    "A keyboard user can reset.",
+    "The export remains disabled if the original rules disagree with the edited labels.",
+    "Add a focused regression in tests/additions."
+  ],
+  "rollback": "Revert the reviewed patch."
+}

@@ -1,0 +1,1 @@
+Only reviewed JSON tool definitions belong here. The build validates all entries and compiles them into the catalog. Export a request from the browser, enqueue it with the factory CLI, then review its patch.

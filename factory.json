@@ -1,0 +1,37 @@
+{
+  "setup": ["pnpm", "install", "--frozen-lockfile"],
+  "checks": {
+    "verify": ["pnpm", "verify"],
+    "journey": ["pnpm", "journey"],
+    "fuzz": ["pnpm", "fuzz"],
+    "regression": ["node", "fixtures/demo/check.mjs"],
+    "explore": ["pnpm", "explore"]
+  },
+  "features": {
+    "calculator": {
+      "paths": ["fixtures/demo/total.mjs"],
+      "checks": ["regression"],
+      "map": "Run the subtotal regression. Clearing the last item must show zero.",
+      "setup": false
+    },
+    "builder": {
+      "paths": ["app/", "components/ui/", "core/", "tests/additions/"],
+      "checks": ["verify", "journey", "fuzz", "explore"],
+      "map": "Read VERIFY.md. Exercise the builder on mobile and desktop. Check the exported specification and the selected IDs."
+    },
+    "tools": {
+      "paths": ["tools/"],
+      "checks": ["verify", "journey", "fuzz", "explore"],
+      "map": "Create one declarative tool from the request. No executable code. Run the examples."
+    }
+  },
+  "adapters": {
+    "demo": ["node", "fixtures/demo/worker.mjs"],
+    "codex": ["codex", "exec", "--sandbox", "workspace-write", "-"],
+    "claude": ["claude", "-p", "--permission-mode", "acceptEdits"]
+  },
+  "maxAttempts": 3,
+  "timeoutSeconds": 300,
+  "maxFiles": 12,
+  "maxBytes": 200000
+}

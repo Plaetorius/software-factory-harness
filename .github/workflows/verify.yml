@@ -1,0 +1,40 @@
+name: Factory
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - run: pnpm install --frozen-lockfile
+      - name: Verify code and browser behavior
+        run: |
+          export CHROME_BIN="$(command -v google-chrome)"
+          if [ "${{ github.event_name }}" = schedule ]; then
+            export SEED="$GITHUB_RUN_NUMBER" STEPS=60
+          fi
+          pnpm evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-${{ github.sha }}
+          retention-days: 5
+          path: |
+            evidence/
+            traces/

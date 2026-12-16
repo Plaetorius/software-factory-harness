@@ -1,0 +1,9 @@
+{
+  "kitRoots": ["components/ui", "packages/ui", "src/components/ui"],
+  "elements": {
+    "button": "Button",
+    "input": "Input",
+    "textarea": "Textarea",
+    "select": "Select"
+  }
+}
